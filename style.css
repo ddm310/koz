@@ -1,0 +1,73 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff5f7;
+    font-family: sans-serif;
+    overflow: hidden;
+}
+
+.scene {
+    perspective: 1000px;
+    /* Создаем глубину только здесь */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid white;
+    border-radius: 30px;
+    padding: 40px;
+    width: 280px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(255, 182, 193, 0.3);
+
+    /* Важно: плавное возвращение в центр */
+    transition: transform 0.2s ease-out;
+    will-change: transform;
+}
+
+.flower {
+    font-size: 60px;
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+    color: #ff4d6d;
+    margin: 10px 0;
+}
+
+p {
+    color: #666;
+    line-height: 1.4;
+    min-height: 50px;
+}
+
+button {
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
